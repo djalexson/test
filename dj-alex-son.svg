@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">DJ Alex Son Animated Logo</title>
+  <desc id="desc">Animated neon text that says DJ Alex Son with moving gradient and glow pulse.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#030311" />
+      <stop offset="100%" stop-color="#0b1030" />
+    </linearGradient>
+
+    <linearGradient id="textGradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00f0ff">
+        <animate attributeName="stop-color" values="#00f0ff;#8a2bff;#ff4fd8;#00f0ff" dur="6s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="50%" stop-color="#8a2bff">
+        <animate attributeName="stop-color" values="#8a2bff;#ff4fd8;#00f0ff;#8a2bff" dur="6s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#ff4fd8">
+        <animate attributeName="stop-color" values="#ff4fd8;#00f0ff;#8a2bff;#ff4fd8" dur="6s" repeatCount="indefinite" />
+      </stop>
+      <animate attributeName="x1" values="0;1;0" dur="7s" repeatCount="indefinite" />
+      <animate attributeName="x2" values="1;2;1" dur="7s" repeatCount="indefinite" />
+    </linearGradient>
+
+    <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
+      <feColorMatrix
+        in="blur"
+        type="matrix"
+        values="1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                0 0 0 25 -12"
+        result="glow"
+      />
+      <feMerge>
+        <feMergeNode in="glow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+      <animate attributeName="x" values="-50%;-48%;-50%" dur="3s" repeatCount="indefinite" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="320" fill="url(#bg)" />
+
+  <g transform="translate(600 180)">
+    <text
+      text-anchor="middle"
+      font-family="'Segoe UI', 'Montserrat', 'Arial Black', sans-serif"
+      font-size="118"
+      font-weight="800"
+      letter-spacing="6"
+      fill="url(#textGradient)"
+      filter="url(#neonGlow)"
+    >
+      DJ Alex Son
+      <animateTransform
+        attributeName="transform"
+        attributeType="XML"
+        type="translate"
+        values="0 0; 0 -6; 0 0; 0 4; 0 0"
+        dur="2.8s"
+        repeatCount="indefinite"
+      />
+      <animate attributeName="opacity" values="1;0.92;1" dur="2.8s" repeatCount="indefinite" />
+    </text>
+  </g>
+
+  <g opacity="0.25">
+    <circle cx="100" cy="70" r="2" fill="#ffffff">
+      <animate attributeName="opacity" values="0;1;0" dur="2.4s" begin="0.1s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="1120" cy="90" r="2" fill="#ffffff">
+      <animate attributeName="opacity" values="0;1;0" dur="2.8s" begin="0.6s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="180" cy="280" r="2" fill="#ffffff">
+      <animate attributeName="opacity" values="0;1;0" dur="2.1s" begin="1.2s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="1050" cy="260" r="2" fill="#ffffff">
+      <animate attributeName="opacity" values="0;1;0" dur="2.6s" begin="0.9s" repeatCount="indefinite" />
+    </circle>
+  </g>
+</svg>
